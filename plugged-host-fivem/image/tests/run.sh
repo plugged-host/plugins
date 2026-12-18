@@ -49,7 +49,7 @@ artifact broken legacy 99999
 
 L=https://runtime.fivem.net/artifacts/fivem/build_proot_linux/master
 cat > "$T/fixtures/changelog.json" <<EOF
-{"recommended":"35245","recommended_download":"$L/35245-aaaa/fx.tar.xz",
+{"recommended":"35245","recommended_download":"https://cfx-downloads.akamaized.net/prod/35245-aaaa/fx.tar.xz",
  "latest":"37287","latest_download":"$L/37287-bbbb/fx.tar.xz"}
 EOF
 
@@ -57,7 +57,7 @@ next_data() {
     printf '<html><script id="__NEXT_DATA__" type="application/json">'
     printf '{"props":{"pageProps":{"enhanced":{"linux":[{"subtitle":"build 168","downloadURL":"https://downloads.cfx-services.net/prod/uuid-168/cfx-server_linux_x64.tar.xz"}]},'
     printf '"legacy":{"recommended":{"linux":[{"subtitle":"build 35245","downloadURL":"%s/35245-aaaa/fx.tar.xz"}]},' "$L"
-    printf '"latest":{"linux":[{"subtitle":"build 37287","downloadURL":"%s/37287-bbbb/fx.tar.xz"},{"subtitle":"build 32698","downloadURL":"%s/32698-cccc/fx.tar.xz"},{"subtitle":"build 99999","downloadURL":"%s/99999-dddd/fx.tar.xz"},{"subtitle":"build 66666","downloadURL":"https://evil.example/fx.tar.xz"}]}}}}}' "$L" "$L" "$L"
+    printf '"latest":{"linux":[{"subtitle":"build 37287","downloadURL":"%s/37287-bbbb/fx.tar.xz"},{"subtitle":"build 32698","downloadURL":"%s/32698-cccc/fx.tar.xz"},{"subtitle":"build 99999","downloadURL":"%s/99999-dddd/fx.tar.xz"},{"subtitle":"build 66666","downloadURL":"https://cfx-downloads.akamaized.net.example/fx.tar.xz"}]}}}}}' "$L" "$L" "$L"
     printf '</script><script>other</script></html>'
 }
 next_data > "$T/fixtures/downloads.html"

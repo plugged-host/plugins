@@ -77,8 +77,10 @@ resolve() {
     fi
 
     # Only Cfx's own hosts: whatever the page says, nothing else gets downloaded and run.
-    case "$url" in
-        https://runtime.fivem.net/*|https://downloads.cfx-services.net/*) ;;
+    [[ "$url" == https://*/* ]] || return 1
+    local authority=${url#https://}
+    case "${authority%%/*}" in
+        runtime.fivem.net|downloads.cfx-services.net|cfx-downloads.akamaized.net) ;;
         *) return 1 ;;
     esac
 
